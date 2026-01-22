@@ -1,0 +1,28 @@
+package Interview_AutomationScript;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class TC_003 {
+	// (3) The first product has brand-name as Life and product-price as 899
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://www.shoppersstop.com/");
+		Jeans_Product jp= new Jeans_Product();
+		Thread.sleep(2000);
+		WebElement brandname = driver.findElement(By.xpath("(//div[text()='life'])[1]"));
+		Thread.sleep(2000);
+		System.out.println(brandname.getText());
+		WebElement JeansPrice = driver.findElement(By.xpath("(//span[text()='899'])[1]"));
+		System.out.println(JeansPrice.getText());
+
+	}
+
+}

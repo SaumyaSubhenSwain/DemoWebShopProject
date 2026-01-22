@@ -1,0 +1,130 @@
+package Interview_AutomationScript;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import graphql.Assert;
+
+public class TC_001 {
+
+	public static void main(String[] args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		Home_Page hm = new Home_Page();
+		hm.Welcome_Page(driver);
+		driver.get("https://www.shoppersstop.com/");
+		String expectedTitle = "Online Shopping India - Shop for clothes, shoes, Bags, watches @ Shoppersstop.com";
+		String actualTitle = driver.getTitle();
+		System.out.println(actualTitle);
+		// Assert.assertEquals(actualTitle, expectedTitle, "successfully done");
+
+		// TC__002
+		String expectedProduct = "Search  jeans | Shoppers Stop";
+		String actualTitle1 = driver.getTitle();
+
+		// Assert.assertEquals(expectedProduct, actualTitle, "matched");
+
+		// tc 003
+		Jeans_Product jp = new Jeans_Product();
+		jp.JeansProduct_Page(driver);
+		Thread.sleep(2000);
+		WebElement brandname = driver.findElement(By.xpath("(//div[text()='life'])[1]"));
+		Thread.sleep(2000);
+		System.out.println(brandname.getText());
+		WebElement JeansPrice = driver.findElement(By.xpath("(//span[text()='899'])[1]"));
+		System.out.println(JeansPrice.getText());
+
+		// tc 004
+		Jeans_Product jp1 = new Jeans_Product();
+		jp1.JeansProduct_Page(driver);
+		String parId = driver.getWindowHandle();
+		Set Ids = driver.getWindowHandles();
+		for (String winId : Ids) {
+			if (!winId.equals(parId)) {
+				driver.switchTo().window(winId);
+				break;
+			}
+		}
+
+		// tc 005
+		Jeans_Product jp2 = new Jeans_Product();
+		jp2.JeansProduct_Page(driver);
+		Thread.sleep(2000);
+		WebElement brandname1 = driver.findElement(By.xpath("(//div[text()='life'])[1]"));
+		Thread.sleep(2000);
+		System.out.println(brandname1.getText());
+		WebElement JeansPrice1 = driver.findElement(By.xpath("(//span[text()='899'])[1]"));
+		System.out.println(JeansPrice1.getText());
+
+		// tc006
+		Add_Product AD = new Add_Product();
+		String parID = driver.getWindowHandle();
+		// driver.findElement(By.xpath("//i[@class='bag-icon i-icon']")).click();
+
+		Set<String> ids = driver.getWindowHandles();
+		for (String winid : ids) {
+			if (!winid.equals(parID)) {
+				driver.switchTo().window(winid);
+				break;
+			}
+		}
+		Thread.sleep(2000);
+
+		// tc007
+		WebElement brandname11 = driver.findElement(By.xpath("(//div[text()='life'])[1]"));
+		// line is missing
+		Thread.sleep(2000);
+		System.out.println(brandname11.getText());
+		WebElement JeansPrice11 = driver.findElement(By.xpath("(//span[text()='899'])[1]"));
+
+		WebElement totalPrice = driver.findElement(By.xpath("//div[@class='label-txt payamt']"));
+		Thread.sleep(2000);
+		System.out.println(totalPrice);
+		WebElement DeliveryFee = driver.findElement(By.xpath("//span[@class='colorGr']"));
+		System.out.println(DeliveryFee);
+		String totalPrice1 = "899";
+		String DeliveryFee1 = "DeliveryFee";
+		// Assert.assertTrue(totalPrice1, DeliveryFee1, "total price is 899");
+
+		// tc008
+
+		driver.findElement(By.xpath("//div[@class='dy-lb-close']")).click();
+		Thread.sleep(2000);
+		driver.findElement(By.id("pincodeSubmitInput")).sendKeys("560102", Keys.ENTER);
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("//input[@value='apply']")).click();
+		// Invalid Coupon number
+		Assert.assertTrue(driver.findElement(By.xpath("//input[@value='apply']")).isSelected());
+		// Assert.assertEquals(actual,expected);
+		System.out.println(driver.findElement(By.xpath("//input[@value='apply']")).isSelected());
+		Thread.sleep(2000);
+		WebElement errormsg = driver.findElement(By.xpath("//p[text()='Invalid Coupon number']"));
+		System.out.println(errormsg.getText());
+		Thread.sleep(2000);
+
+		// tc009
+		Add_Product AD1 = new Add_Product();
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("(//button[@type='submit'])[1]")).click();
+
+		// tc0010
+		Add_Product AD2 = new Add_Product();
+		Thread.sleep(2000);
+		driver.findElement(By.id("mobileNumber")).sendKeys("8976567854", Keys.ENTER);
+
+		// Using Assert
+		driver.findElement(By.xpath("(//button[@type='submit'])[1]")).click();
+		// Assert.assertEquals("Checkout button is displayed", "Checkout as a guest
+		// button is not displayed");
+
+	}
+
+}

@@ -1,0 +1,166 @@
+package Interview_AutomationScript;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class Jeans_Product {
+
+	// prd-fav addToWishlist2
+
+	public void JeansProduct_Page(WebDriver driver) {
+		PageFactory.initElements(driver, this);
+	}
+
+	@FindBy(className = "pdp-bname")
+	private WebElement pdpbnamelink;
+
+	private WebElement getPdpbnamelink() {
+		return pdpbnamelink;
+	}
+
+	private void setPdpbnamelink(WebElement pdpbnamelink) {
+		this.pdpbnamelink = pdpbnamelink;
+	}
+
+	private WebElement getPropricelink() {
+		return propricelink;
+	}
+
+	private void setPropricelink(WebElement propricelink) {
+		this.propricelink = propricelink;
+	}
+
+	private WebElement getSizeChartlink() {
+		return SizeChartlink;
+	}
+
+	private void setSizeChartlink(WebElement sizeChartlink) {
+		SizeChartlink = sizeChartlink;
+	}
+
+	private WebElement getSizeSelAddToCarttlink() {
+		return sizeSelAddToCarttlink;
+	}
+
+	private void setSizeSelAddToCarttlink(WebElement sizeSelAddToCarttlink) {
+		this.sizeSelAddToCarttlink = sizeSelAddToCarttlink;
+	}
+
+	private WebElement getViewBaglink() {
+		return ViewBaglink;
+	}
+
+	private void setViewBaglink(WebElement viewBaglink) {
+		ViewBaglink = viewBaglink;
+	}
+
+	private WebElement getMyCartlink() {
+		return MyCartlink;
+	}
+
+	private void setMyCartlink(WebElement myCartlink) {
+		MyCartlink = myCartlink;
+	}
+
+	private WebElement getTotalPricelink() {
+		return TotalPricelink;
+	}
+
+	private void setTotalPricelink(WebElement totalPricelink) {
+		TotalPricelink = totalPricelink;
+	}
+
+	private WebElement getDeliveryChargeslink() {
+		return DeliveryChargeslink;
+	}
+
+	private void setDeliveryChargeslink(WebElement deliveryChargeslink) {
+		DeliveryChargeslink = deliveryChargeslink;
+	}
+
+	private WebElement getExpresslink() {
+		return Expresslink;
+	}
+
+	private void setExpresslink(WebElement expresslink) {
+		Expresslink = expresslink;
+	}
+
+	private WebElement getExpressDeliverylink() {
+		return ExpressDeliverylink;
+	}
+
+	private void setExpressDeliverylink(WebElement expressDeliverylink) {
+		ExpressDeliverylink = expressDeliverylink;
+	}
+
+	private WebElement getWeblazyloadedlink() {
+		return weblazyloadedlink;
+	}
+
+	private void setWeblazyloadedlink(WebElement weblazyloadedlink) {
+		this.weblazyloadedlink = weblazyloadedlink;
+	}
+
+	private WebElement getClickOnAppylink() {
+		return ClickOnAppylink;
+	}
+
+	private void setClickOnAppylink(WebElement clickOnAppylink) {
+		ClickOnAppylink = clickOnAppylink;
+	}
+
+	private WebElement getCheckoutlink() {
+		return Checkoutlink;
+	}
+
+	private void setCheckoutlink(WebElement checkoutlink) {
+		Checkoutlink = checkoutlink;
+	}
+
+	@FindBy(className = "pro-price")
+	private WebElement propricelink;
+
+	@FindBy(partialLinkText = "Size Chart")
+	private WebElement SizeChartlink;
+
+	@FindBy(id = "sizeSelAddToCart")
+	private WebElement sizeSelAddToCarttlink;
+
+	@FindBy(xpath = "//span[text()='1']")
+	private WebElement ViewBaglink;
+
+	@FindBy(xpath = "//h3[text()='My cart']")
+	private WebElement MyCartlink;
+
+	@FindBy(xpath = "//div[@class='label-txt payamt']")
+	private WebElement TotalPricelink;
+
+	@FindBy(xpath = "//span[text()='Free']")
+	private WebElement DeliveryChargeslink;
+
+	@FindBy(id = "Express")
+	private WebElement Expresslink;
+
+	@FindBy(xpath = "//label[text()='Express Delivery']")
+	private WebElement ExpressDeliverylink;
+
+	@FindBy(xpath = "//img[@class='web lazyloaded']")
+	private WebElement weblazyloadedlink;
+
+	@FindBy(xpath = "//input[@value='apply']")
+	private WebElement ClickOnAppylink;
+
+	@FindBy(xpath = "//button[@class='btn-place-order']")
+	private WebElement Checkoutlink;
+
+	@FindBy(xpath = "//button[text()='30'[1]")
+	private WebElement SelectSizelink;
+
+	private WebElement getSelectSizelink() {
+		return SelectSizelink;
+	}
+
+}

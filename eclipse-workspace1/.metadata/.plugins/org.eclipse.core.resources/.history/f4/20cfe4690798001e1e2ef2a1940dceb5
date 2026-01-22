@@ -1,0 +1,39 @@
+package Interview_AutomationScript;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import graphql.Assert;
+
+public class TC_007ToUseExpressDelivery {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://www.shoppersstop.com/");
+		Thread.sleep(2000);
+		Add_Product AD= new Add_Product();
+		// driver.findElement(By.id("Express")).click();
+
+		WebElement brandname = driver.findElement(By.xpath("(//div[text()='life'])[1]"));
+		Thread.sleep(2000);
+		System.out.println(brandname.getText());
+		WebElement JeansPrice = driver.findElement(By.xpath("(//span[text()='899'])[1]"));
+
+		WebElement totalPrice = driver.findElement(By.xpath("//div[@class='label-txt payamt']"));
+		Thread.sleep(2000);
+		System.out.println(totalPrice);
+		WebElement DeliveryFee = driver.findElement(By.xpath("//span[@class='colorGr']"));
+		System.out.println(DeliveryFee);
+		String totalPrice1 = "899";
+		String DeliveryFee1 = "DeliveryFee";
+		Assert.assertTrue(totalPrice1, DeliveryFee1, "total price is 899");
+
+	}
+
+}

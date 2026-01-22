@@ -1,0 +1,31 @@
+package DemoWebShop;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ToUseBooksDropDown {
+
+	public static void main(String[] args) throws InterruptedException {
+		// Step 1 To lauch empty browser
+		WebDriver driver = new ChromeDriver();
+		// Step 2 to maximize the window
+		driver.manage().window().maximize();
+		// Step 3 to use implicite wait
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		// step 4 to get URL
+		driver.get("https://demowebshop.tricentis.com/");
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("//h1[text()='Books']"));
+		WebElement booksingleselectdropdown =
+		driver.findElement(By.id("products-orderby"));
+		create select class for using sigle select dropdown
+	 Thread.sleep(2000);
+		Select posSelect = new Select(booksingleselectdropdown);
+		posSelect.selectByValue("Price: Low to High");
+		 Thread.sleep(2000);
+	}
+
+}

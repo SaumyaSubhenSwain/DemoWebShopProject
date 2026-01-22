@@ -1,0 +1,29 @@
+package Interview_AutomationScript;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+
+public class TC_0010 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://www.shoppersstop.com/");
+		Add_Product AD= new Add_Product();
+		Thread.sleep(2000);
+		driver.findElement(By.id("mobileNumber")).sendKeys("8976567854", Keys.ENTER);
+
+		// Using Assert
+		driver.findElement(By.xpath("(//button[@type='submit'])[1]")).click();
+		Assert.assertEquals("Checkout button is displayed", "Checkout as a guest vutton is not displayed");
+
+	}
+
+}

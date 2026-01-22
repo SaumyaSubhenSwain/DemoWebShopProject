@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Test">
+    <classes>
+      <class name="AdvancedSelenium.ToUseThreadPoolSize"/>
+      <class name="AdvancedSelenium.ToLearnTestNG"/>
+      <class name="cars.ToLaunchNexon"/>
+      <class name="cars.TolaunchKia"/>
+      <class name="cars.ToLaunchRangeRover"/>
+      <class name="AdvancedSelenium.enabledAttribute"/>
+      <class name="cars.ToLaunchMastang"/>
+      <class name="cars.ToLaunchBMW"/>
+      <class name="AdvancedSelenium.DependsOnMethods"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

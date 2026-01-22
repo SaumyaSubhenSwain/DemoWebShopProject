@@ -1,0 +1,32 @@
+package DemoWebShop;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class ToUseAddToWishlist {
+
+	public static void main(String[] args) throws InterruptedException {
+		// Step 1 To lauch empty browser
+		WebDriver driver = new ChromeDriver();
+		// Step 2 to maximize the window
+		driver.manage().window().maximize();
+		// Step 3 to use implicite wait
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		// step 4 to get URL
+		driver.get("https://demowebshop.tricentis.com/");
+		Thread.sleep(2000);
+		//driver.findElement(By.linkText("Wishlist")).click();
+		driver.findElement(By.xpath("//input[@value='Add to cart']")).click();
+		Thread.sleep(2000);
+		driver.findElement(By.id("add-to-wishlist-button-80")).click();
+		Thread.sleep(2000);
+		driver.findElement(By.linkText("Wishlist")).click();
+		Thread.sleep(2000);
+	}
+
+}

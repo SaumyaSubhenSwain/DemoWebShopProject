@@ -1,0 +1,35 @@
+package Interview_AutomationScript;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class Home_Page {
+
+	public void Welcome_Page(WebDriver driver) {
+		PageFactory.initElements(driver, this);
+	}
+
+	@FindBy(xpath = "//input[@placeholder='Search Products & Brands']")
+	private WebElement SearchProductslink;
+
+	@FindBy(className = "input-group search search-wrap")
+	private WebElement inputgroupLink;
+
+	@FindBy(linkText = "Categories")
+	private WebElement CategoriesLink;
+
+	private WebElement getSearchProductslink() {
+		return SearchProductslink;
+	}
+
+	private WebElement getInputgroupLink() {
+		return inputgroupLink;
+	}
+
+	private WebElement getCategoriesLink() {
+		return CategoriesLink;
+	}
+
+}

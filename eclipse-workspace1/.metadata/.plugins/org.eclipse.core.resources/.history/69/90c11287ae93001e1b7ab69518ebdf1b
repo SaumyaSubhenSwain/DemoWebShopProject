@@ -1,0 +1,24 @@
+package DemoWebShop;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ToUsesearchProduct {
+
+	public static void main(String[] args) {
+		small-searchterms
+		WebDriver driver = new ChromeDriver();
+		// Step 2 to maximize the window
+		driver.manage().window().maximize();
+		// Step 3 to use implicite wait
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		// step 4 to get URL
+		driver.get("https://demowebshop.tricentis.com/");
+		// Search the product
+		
+
+	}
+
+}
